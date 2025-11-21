@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>People Counter Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+            padding-top: 50px;
+        }
+        #count {
+            font-size: 80px;
+            font-weight: bold;
+            color: #333;
+        }
+        #timestamp {
+            margin-top: 10px;
+            font-size: 20px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+    <h1>Real-Time People Count</h1>
+    <div id="count">Loading...</div>
+    <div id="timestamp"></div>
+
+    <script>
+        async function update() {
+            try {
+                const res = await fetch("data.json?cachebuster=" + Date.now());
+                const data = await res.json();
+
+                document.getElementById("count").textContent = data.count;
+                document.getElementById("timestamp").textContent =
+                    "Last updated: " + data.timestamp;
+            } catch (e) {
+                console.error("Fetch failed", e);
+            }
+        }
+
+        update();
+        setInterval(update, 3000); // updates every 3 seconds
+    </script>
+</body>
+</html>
